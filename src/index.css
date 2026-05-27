@@ -1,0 +1,136 @@
+@import "tailwindcss";
+
+/* ─── Design Tokens ─────────────────────────────────────────────────── */
+:root {
+  --void:        #020510;
+  --navy-deep:   #060d1f;
+  --navy:        #0b1630;
+  --navy-light:  #112044;
+  --purple:      #7c5cbf;
+  --purple-glow: #9d7de8;
+  --blue:        #4f83e3;
+  --blue-glow:   #6ca0ff;
+  --lavender:    #c4b5fd;
+  --white:       #f0f4ff;
+  --white-dim:   #a8b8d8;
+  --glass-bg:    rgba(255,255,255,0.04);
+  --glass-border:rgba(255,255,255,0.08);
+  --font-head:   'Syne', sans-serif;
+  --font-body:   'Inter', sans-serif;
+}
+
+/* ─── Base Reset ─────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--void);
+  color: var(--white);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ─── Star Field ─────────────────────────────────────────────────────── */
+.star-field {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+.star {
+  position: absolute;
+  border-radius: 50%;
+  background: white;
+  animation: twinkle var(--dur, 3s) ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+}
+@keyframes twinkle {
+  0%, 100% { opacity: var(--min-op, 0.1); transform: scale(1); }
+  50%       { opacity: var(--max-op, 0.8); transform: scale(1.3); }
+}
+
+/* ─── Nebula / Background Blobs ─────────────────────────────────────── */
+.nebula {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+.nebula::before {
+  content: '';
+  position: absolute;
+  width: 900px;
+  height: 900px;
+  left: -200px;
+  top: -100px;
+  background: radial-gradient(circle, rgba(124,92,191,0.18) 0%, transparent 70%);
+  border-radius: 50%;
+  filter: blur(60px);
+}
+.nebula::after {
+  content: '';
+  position: absolute;
+  width: 700px;
+  height: 700px;
+  right: -150px;
+  bottom: 20%;
+  background: radial-gradient(circle, rgba(79,131,227,0.15) 0%, transparent 70%);
+  border-radius: 50%;
+  filter: blur(60px);
+}
+
+/* ─── Glass Card ─────────────────────────────────────────────────────── */
+.glass {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+/* ─── Glow Utility ───────────────────────────────────────────────────── */
+.glow-purple { box-shadow: 0 0 40px rgba(124,92,191,0.35), 0 0 80px rgba(124,92,191,0.15); }
+.glow-blue   { box-shadow: 0 0 40px rgba(79,131,227,0.35), 0 0 80px rgba(79,131,227,0.15); }
+.text-glow   { text-shadow: 0 0 40px rgba(196,181,253,0.6); }
+
+/* ─── Astronaut Animations ───────────────────────────────────────────── */
+@keyframes float {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  33%       { transform: translateY(-18px) rotate(1.5deg); }
+  66%       { transform: translateY(-8px) rotate(-1deg); }
+}
+@keyframes orbit {
+  from { transform: rotate(0deg) translateX(var(--orbit-r, 60px)) rotate(0deg); }
+  to   { transform: rotate(360deg) translateX(var(--orbit-r, 60px)) rotate(-360deg); }
+}
+@keyframes pulse-ring {
+  0%   { transform: scale(0.8); opacity: 0.6; }
+  100% { transform: scale(1.6); opacity: 0; }
+}
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+@keyframes shimmer {
+  0%, 100% { opacity: 0.5; }
+  50%       { opacity: 1; }
+}
+
+/* ─── Gradient Text ──────────────────────────────────────────────────── */
+.gradient-text {
+  background: linear-gradient(135deg, var(--white) 0%, var(--lavender) 50%, var(--blue-glow) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ─── Scrollbar ──────────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--navy-deep); }
+::-webkit-scrollbar-thumb { background: var(--purple); border-radius: 3px; }
+
+/* ─── Selection ──────────────────────────────────────────────────────── */
+::selection { background: rgba(124,92,191,0.35); color: white; }
